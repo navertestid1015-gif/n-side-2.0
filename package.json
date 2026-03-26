@@ -1,0 +1,32 @@
+{
+  "name": "n-side-pro",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:sandbox": "wrangler dev --ip 0.0.0.0 --port 3000",
+    "build": "npm run build:frontend && tsc",
+    "build:frontend": "cd frontend && npm run build",
+    "build:worker": "tsc",
+    "deploy": "npm run build && wrangler deploy --minify",
+    "db:migrate:local": "wrangler d1 migrations apply n-side-db --local",
+    "db:migrate:prod": "wrangler d1 migrations apply n-side-db",
+    "db:seed": "wrangler d1 execute n-side-db --local --file=./seed.sql",
+    "db:create": "wrangler d1 create n-side-db",
+    "cf-typegen": "wrangler types --env-interface CloudflareBindings",
+    "setup": "npm install && cd frontend && npm install",
+    "clean-port": "fuser -k 3000/tcp 2>/dev/null || true"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "drizzle-orm": "^0.40.0",
+    "hono": "^4.12.9"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250705.0",
+    "drizzle-kit": "^0.30.0",
+    "puppeteer": "^24.40.0",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.4.0"
+  }
+}

@@ -1,0 +1,24 @@
+# ============================================================
+# N-Side Pro - 개발 환경 변수 예시
+# 이 파일을 .dev.vars 로 복사하고 실제 값을 입력하세요
+# .dev.vars 는 절대 git에 커밋하지 마세요!
+# ============================================================
+
+# JWT 비밀키 (32자 이상 랜덤 문자열)
+JWT_SECRET=your-jwt-secret-key-minimum-32-characters
+
+# IndexNow 키 (32자 이상 랜덤 영문+숫자)
+INDEXNOW_KEY=your-indexnow-key-here
+
+# 네이버 검색 API (developers.naver.com)
+NAVER_CLIENT_ID=your-naver-client-id
+NAVER_CLIENT_SECRET=your-naver-client-secret
+
+# 네이버 검색광고 API (searchad.naver.com)
+NAVER_AD_API_KEY=your-naver-ad-api-key
+NAVER_AD_SECRET=your-naver-ad-secret-key
+NAVER_AD_CUSTOMER_ID=your-customer-id
+
+# 앱 URL
+APP_URL=http://localhost:3000
+ENVIRONMENT=development

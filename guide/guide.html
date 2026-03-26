@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N-Side Pro 초보자 완전 가이드</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #1e293b; line-height: 1.7; background: #fff; }
+  
+  .cover { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: white; padding: 80px 60px; min-height: 280px; display: flex; flex-direction: column; justify-content: center; }
+  .cover h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
+  .cover h2 { font-size: 20px; font-weight: 400; opacity: 0.85; margin-bottom: 24px; }
+  .cover .badges { display: flex; gap: 10px; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 4px 14px; font-size: 13px; }
+  
+  .container { max-width: 800px; margin: 0 auto; padding: 40px 60px; }
+  
+  .toc { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; margin: 32px 0; }
+  .toc h3 { font-size: 16px; font-weight: 700; color: #4f46e5; margin-bottom: 16px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { padding: 4px 0; font-size: 14px; color: #475569; }
+  .toc a { color: #4f46e5; text-decoration: none; }
+  
+  h2.section { font-size: 24px; font-weight: 700; color: #1e293b; margin: 48px 0 20px; padding: 16px 20px; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: white; border-radius: 10px; display: flex; align-items: center; gap: 10px; }
+  h3.subsection { font-size: 18px; font-weight: 600; color: #1e293b; margin: 28px 0 12px; padding-left: 14px; border-left: 4px solid #4f46e5; }
+  
+  p { margin: 12px 0; font-size: 14.5px; color: #374151; }
+  
+  .step-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin: 16px 0; }
+  .step-num { display: inline-flex; width: 28px; height: 28px; background: #4f46e5; color: white; border-radius: 50%; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; margin-right: 10px; flex-shrink: 0; }
+  .step-title { font-weight: 600; font-size: 15px; color: #1e293b; display: flex; align-items: center; margin-bottom: 10px; }
+  
+  .warning { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: 13.5px; color: #92400e; }
+  .info { background: #eff6ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: 13.5px; color: #1e40af; }
+  .success { background: #f0fdf4; border: 1px solid #22c55e; border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: 13.5px; color: #15803d; }
+  .danger { background: #fef2f2; border: 1px solid #ef4444; border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: 13.5px; color: #b91c1c; }
+  
+  code { background: #1e293b; color: #a5f3fc; padding: 2px 7px; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 12.5px; }
+  
+  pre { background: #0f172a; color: #e2e8f0; padding: 18px; border-radius: 10px; overflow-x: auto; margin: 16px 0; font-size: 12.5px; font-family: 'Consolas', monospace; line-height: 1.6; }
+  pre .comment { color: #64748b; }
+  pre .key { color: #fbbf24; }
+  pre .val { color: #a5f3fc; }
+  
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+  th { background: #4f46e5; color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+  td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  
+  .api-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin: 16px 0; }
+  .api-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .api-icon { font-size: 22px; }
+  .api-title { font-size: 16px; font-weight: 700; color: #1e293b; }
+  .api-url { font-size: 12px; color: #4f46e5; margin-top: 2px; }
+  
+  .cost-table { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: white; border-radius: 12px; padding: 24px; margin: 20px 0; }
+  .cost-table h4 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+  .cost-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.2); font-size: 14px; }
+  .cost-total { display: flex; justify-content: space-between; padding-top: 12px; font-weight: 700; font-size: 16px; }
+  
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { padding: 8px 0; font-size: 14px; display: flex; align-items: flex-start; gap: 10px; }
+  .check-icon { color: #22c55e; font-size: 16px; flex-shrink: 0; }
+  
+  .page-break { page-break-before: always; }
+  
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 30px; margin-top: 60px; font-size: 12px; }
+  .footer-logo { font-size: 20px; font-weight: 800; color: #a5f3fc; margin-bottom: 8px; }
+  
+  @media print {
+    .cover { padding: 60px 40px; }
+    .container { padding: 30px 40px; }
+    h2.section { page-break-before: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== 표지 ========== -->
+<div class="cover">
+  <h1>⚡ N-Side Pro</h1>
+  <h2>한국형 블로그 SEO 자동화 플랫폼<br>초보자 완전 설치 & 운영 가이드</h2>
+  <div class="badges">
+    <span class="badge">📅 2025-2026 최신판</span>
+    <span class="badge">🤖 Gemini 2.5 Flash</span>
+    <span class="badge">☁️ Cloudflare Workers</span>
+    <span class="badge">🔍 네이버 AEO 최적화</span>
+    <span class="badge">👶 초보자 친화적</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ========== 목차 ========== -->
+<div class="toc">
+  <h3>📋 목차</h3>
+  <ol>
+    <li>N-Side Pro 소개 & 주요 기능</li>
+    <li>사전 준비 (계정 & 필수 도구)</li>
+    <li>API 키 발급 방법 (Google Gemini)</li>
+    <li>API 키 발급 방법 (네이버 검색 API)</li>
+    <li>API 키 발급 방법 (네이버 검색광고 API)</li>
+    <li>Cloudflare 계정 설정 & 배포</li>
+    <li>D1 데이터베이스 생성 & 연결</li>
+    <li>환경 변수 & Secret 설정</li>
+    <li>IndexNow 키 설정</li>
+    <li>N-Side Pro 사용 방법</li>
+    <li>비용 예상 & 무료 한도 관리</li>
+    <li>자주 묻는 질문 (FAQ)</li>
+    <li>문제 해결 가이드</li>
+  </ol>
+</div>
+
+<div class="info">💡 <strong>이 가이드를 읽기 전에:</strong> 이 가이드는 프로그래밍 경험이 없는 분들도 따라할 수 있도록 작성되었습니다. 각 단계를 순서대로 따라하시면 됩니다.</div>
+
+<!-- ========== 섹션 1 ========== -->
+<h2 class="section">1️⃣ N-Side Pro 소개 & 주요 기능</h2>
+
+<p>N-Side Pro는 <strong>네이버 블로그, 티스토리, 워드프레스</strong>에 올릴 SEO 최적화 글을 AI가 자동으로 작성해주는 플랫폼입니다.</p>
+
+<h3 class="subsection">주요 기능</h3>
+<ul class="checklist">
+  <li><span class="check-icon">✅</span><strong>AI 글 자동 생성</strong> - Google Gemini 2.5 Flash로 고품질 블로그 글 생성 (2,000자 이상)</li>
+  <li><span class="check-icon">✅</span><strong>AEO 최적화</strong> - 네이버 AI 브리핑(Cue:)에 인용될 수 있도록 글 구조 최적화</li>
+  <li><span class="check-icon">✅</span><strong>인간화 알고리즘</strong> - AI 감지 회피 (Perplexity & Burstiness 조절)</li>
+  <li><span class="check-icon">✅</span><strong>키워드 검색량 분석</strong> - 네이버 월간 검색량 자동 조회</li>
+  <li><span class="check-icon">✅</span><strong>배치(대량) 생성</strong> - 100개 키워드 한 번에 큐 처리</li>
+  <li><span class="check-icon">✅</span><strong>30일 자동 스케줄링</strong> - 생성된 글 자동 배분 발행</li>
+  <li><span class="check-icon">✅</span><strong>IndexNow 즉시 색인</strong> - 발행 즉시 네이버·Bing에 색인 요청</li>
+  <li><span class="check-icon">✅</span><strong>콘텐츠 부패 감지</strong> - 트래픽 감소 글 자동 감지 및 갱신 권장</li>
+</ul>
+
+<div class="cost-table">
+  <h4>💰 월 운영 비용 예상 (1,000개 글 기준)</h4>
+  <div class="cost-row"><span>Cloudflare Workers</span><span>무료 (100,000 요청/일)</span></div>
+  <div class="cost-row"><span>Cloudflare D1 데이터베이스</span><span>무료 (5GB, 500만 쿼리/일)</span></div>
+  <div class="cost-row"><span>Cloudflare KV</span><span>무료 (100,000 읽기/일)</span></div>
+  <div class="cost-row"><span>Google Gemini 2.5 Flash</span><span>약 $8~13 (유료 티어 기준)</span></div>
+  <div class="cost-row"><span>네이버 API</span><span>무료 (일 25,000회 제한)</span></div>
+  <div class="cost-total"><span>예상 총 비용</span><span>$8~13/월 (약 1.2~1.9만원)</span></div>
+</div>
+
+<!-- ========== 섹션 2 ========== -->
+<h2 class="section">2️⃣ 사전 준비</h2>
+
+<h3 class="subsection">필요한 계정 목록</h3>
+<table>
+  <tr><th>서비스</th><th>용도</th><th>가입 주소</th><th>비용</th></tr>
+  <tr><td>Google 계정</td><td>Gemini AI API</td><td>google.com</td><td>무료</td></tr>
+  <tr><td>Cloudflare 계정</td><td>서버 & DB 호스팅</td><td>cloudflare.com</td><td>무료</td></tr>
+  <tr><td>네이버 계정</td><td>검색 API</td><td>naver.com</td><td>무료</td></tr>
+  <tr><td>GitHub 계정</td><td>코드 저장</td><td>github.com</td><td>무료</td></tr>
+</table>
+
+<h3 class="subsection">필요한 프로그램 설치</h3>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">1</span>Node.js 설치 (필수)</div>
+  <p>👉 <strong>https://nodejs.org</strong> 에 접속하여 LTS 버전을 다운로드하고 설치합니다.</p>
+  <p>설치 후 터미널(cmd)에서 확인:</p>
+  <pre>node --version    <span class="comment"># v18 이상이면 OK</span>
+npm --version     <span class="comment"># 설치 확인</span></pre>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">2</span>Git 설치 (필수)</div>
+  <p>👉 <strong>https://git-scm.com</strong> 에서 다운로드 설치</p>
+  <pre>git --version     <span class="comment"># 설치 확인</span></pre>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">3</span>Wrangler CLI 설치 (Cloudflare 도구)</div>
+  <pre>npm install -g wrangler     <span class="comment"># 전역 설치</span>
+wrangler --version           <span class="comment"># 버전 확인</span></pre>
+</div>
+
+<!-- ========== 섹션 3 ========== -->
+<h2 class="section">3️⃣ Google Gemini API 키 발급</h2>
+
+<div class="info">💡 Gemini API는 무료 티어에서 하루 1,500회, 분당 15회 호출이 가능합니다. 하루 약 30~50개 글 생성 가능.</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">1</span>Google AI Studio 접속</div>
+  <p>👉 브라우저에서 <strong>https://aistudio.google.com</strong> 접속</p>
+  <p>Google 계정으로 로그인합니다.</p>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">2</span>API 키 생성</div>
+  <p>왼쪽 사이드바에서 <strong>"Get API Key"</strong> 클릭 → <strong>"Create API key"</strong> 클릭</p>
+  <p>새 프로젝트를 선택하거나 기존 프로젝트를 선택합니다.</p>
+  <p>생성된 API 키를 복사하여 안전한 곳에 저장합니다.</p>
+  <pre><span class="comment"># API 키 형식 예시</span>
+AIzaSy<span class="val">XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</span></pre>
+</div>
+
+<div class="warning">⚠️ <strong>주의사항:</strong> API 키는 절대 공개하지 마세요! GitHub에 올리거나 다른 사람에게 공유하면 요금이 부과될 수 있습니다.</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">3</span>모델 확인</div>
+  <p>N-Side Pro는 <code>gemini-2.5-flash-preview-04-17</code> 모델을 사용합니다.</p>
+  <p>무료 티어 한도: 분당 15 RPM, 하루 1,500 RPD</p>
+</div>
+
+<div class="success">✅ Gemini API 키 획득 완료! N-Side Pro 설정 → API 키 입력란에 붙여넣으세요.</div>
+
+<!-- ========== 섹션 4 ========== -->
+<h2 class="section">4️⃣ 네이버 검색 API 키 발급</h2>
+
+<div class="info">💡 블로그/뉴스 검색 기능에 필요합니다. 키워드 검색량 분석에는 필요 없습니다 (별도 API).</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">1</span>네이버 개발자 센터 접속</div>
+  <p>👉 <strong>https://developers.naver.com</strong> 접속 → 네이버 계정으로 로그인</p>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">2</span>애플리케이션 등록</div>
+  <p>상단 메뉴 <strong>"Application" → "애플리케이션 등록"</strong> 클릭</p>
+  <p>다음 항목을 입력합니다:</p>
+  <ul style="padding-left:20px; margin-top:10px;">
+    <li style="padding:3px 0"><strong>애플리케이션 이름:</strong> N-Side Pro (원하는 이름)</li>
+    <li style="padding:3px 0"><strong>사용 API 체크:</strong> 검색 (블로그, 뉴스, 카페글 등)</li>
+    <li style="padding:3px 0"><strong>환경 추가:</strong> WEB 설정, 서비스 URL에 <code>http://localhost</code> 입력</li>
+  </ul>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">3</span>Client ID & Secret 복사</div>
+  <p>등록 완료 후 <strong>Client ID</strong>와 <strong>Client Secret</strong>을 복사합니다.</p>
+  <pre><span class="key">Client ID:</span>      <span class="val">XXXXXXXXXX</span>
+<span class="key">Client Secret:</span>  <span class="val">XXXXXXXXXX</span></pre>
+</div>
+
+<p><strong>무료 한도:</strong> 하루 25,000회 호출</p>
+
+<!-- ========== 섹션 5 ========== -->
+<h2 class="section">5️⃣ 네이버 검색광고 API 발급</h2>
+
+<div class="info">💡 키워드 월간 검색량 분석에 필요합니다. 네이버 광고 계정(무료)이 필요합니다.</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">1</span>네이버 검색광고 가입</div>
+  <p>👉 <strong>https://searchad.naver.com</strong> 접속</p>
+  <p>네이버 계정으로 로그인 후 광고주 가입 (무료, 광고 집행 안 해도 됨)</p>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">2</span>API 사용 신청</div>
+  <p>로그인 후 <strong>"도구" → "API 사용관리"</strong> 클릭</p>
+  <p><strong>"API 사용 신청"</strong> 버튼 클릭 → 약관 동의</p>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">3</span>API 키 확인 & 복사</div>
+  <p>API 사용 신청 완료 후 다음 3가지 값을 복사합니다:</p>
+  <pre><span class="key">API Key:</span>      <span class="val">0000000000000000abcdefg</span>
+<span class="key">Secret Key:</span>   <span class="val">AAABBBcccDDDeeeFFF...</span>
+<span class="key">Customer ID:</span>  <span class="val">1234567</span>   <span class="comment">(숫자만)</span></pre>
+</div>
+
+<div class="warning">⚠️ <strong>HMAC-SHA256 인증:</strong> 네이버 검색광고 API는 일반 API와 달리 타임스탬프 기반 서명이 필요합니다. N-Side Pro 백엔드가 이를 자동으로 처리합니다.</div>
+
+<!-- ========== 섹션 6 ========== -->
+<h2 class="section">6️⃣ Cloudflare 설정 & 배포</h2>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">1</span>Cloudflare 계정 생성 & 로그인</div>
+  <p>👉 <strong>https://cloudflare.com</strong> 접속 → 무료 계정 생성</p>
+  <p>터미널에서 Wrangler 로그인:</p>
+  <pre>wrangler login    <span class="comment"># 브라우저가 열리면 승인 클릭</span></pre>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">2</span>프로젝트 코드 다운로드</div>
+  <pre><span class="comment"># GitHub에서 클론</span>
+git clone https://github.com/YOUR_USERNAME/n-side-pro.git
+cd n-side-pro
+
+<span class="comment"># 의존성 설치</span>
+npm run setup</pre>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">3</span>D1 데이터베이스 생성</div>
+  <pre>wrangler d1 create n-side-db</pre>
+  <p>출력된 <code>database_id</code>를 복사합니다:</p>
+  <pre><span class="comment"># 출력 예시</span>
+✅ Successfully created DB 'n-side-db'
+<span class="key">database_id</span> = "<span class="val">xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</span>"</pre>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">4</span>wrangler.jsonc 수정</div>
+  <p>프로젝트 루트의 <code>wrangler.jsonc</code> 파일을 열고 다음을 수정합니다:</p>
+  <pre>"d1_databases": [
+  {
+    "binding": "DB",
+    "database_name": "n-side-db",
+    <span class="key">"database_id"</span>: "<span class="val">복사한-database-id-붙여넣기</span>"
+  }
+]</pre>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">5</span>KV 네임스페이스 생성</div>
+  <pre>wrangler kv namespace create n_side_CACHE
+wrangler kv namespace create n_side_CACHE --preview</pre>
+  <p>출력된 <code>id</code>를 wrangler.jsonc의 <code>YOUR_KV_NAMESPACE_ID_HERE</code>에 넣습니다.</p>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">6</span>데이터베이스 마이그레이션 실행</div>
+  <pre><span class="comment"># 로컬 개발용 DB 초기화</span>
+npm run db:migrate:local
+
+<span class="comment"># 샘플 데이터 삽입 (선택사항)</span>
+npm run db:seed</pre>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">7</span>프론트엔드 빌드 & 배포</div>
+  <pre><span class="comment"># 빌드 (프론트엔드 + 백엔드)</span>
+npm run build
+
+<span class="comment"># Cloudflare Workers에 배포</span>
+wrangler deploy</pre>
+  <p>배포 완료 후 출력되는 URL을 확인합니다:</p>
+  <pre>✅ Deployed to: <span class="val">https://n-side-pro.YOUR_ACCOUNT.workers.dev</span></pre>
+</div>
+
+<!-- ========== 섹션 7 ========== -->
+<h2 class="section">7️⃣ 환경 변수 & Secret 설정</h2>
+
+<div class="warning">⚠️ <strong>중요:</strong> Secret 값은 절대 wrangler.jsonc나 코드에 직접 넣지 마세요! 반드시 아래 명령어를 사용하세요.</div>
+
+<h3 class="subsection">Secret 등록 방법 (하나씩 입력)</h3>
+
+<pre><span class="comment"># JWT 비밀키 (32자 이상 랜덤 문자열)</span>
+wrangler secret put JWT_SECRET
+
+<span class="comment"># IndexNow 키</span>
+wrangler secret put INDEXNOW_KEY
+
+<span class="comment"># 네이버 검색 API</span>
+wrangler secret put NAVER_CLIENT_ID
+wrangler secret put NAVER_CLIENT_SECRET
+
+<span class="comment"># 네이버 검색광고 API</span>
+wrangler secret put NAVER_AD_API_KEY
+wrangler secret put NAVER_AD_SECRET
+wrangler secret put NAVER_AD_CUSTOMER_ID</pre>
+
+<p>각 명령어 실행 후 터미널에 값을 붙여넣고 Enter를 누릅니다.</p>
+
+<h3 class="subsection">로컬 개발용 환경 변수 (.dev.vars)</h3>
+<pre><span class="comment"># .dev.vars.example을 .dev.vars로 복사</span>
+cp .dev.vars.example .dev.vars
+
+<span class="comment"># 텍스트 에디터로 열어서 실제 값 입력</span>
+<span class="comment"># (메모장, VSCode 등으로 편집)</span></pre>
+
+<div class="info">💡 <strong>.dev.vars</strong>는 로컬 개발 시에만 사용되며, .gitignore에 이미 추가되어 있어 실수로 GitHub에 올라가지 않습니다.</div>
+
+<!-- ========== 섹션 8 ========== -->
+<h2 class="section">8️⃣ IndexNow 키 설정</h2>
+
+<div class="info">💡 IndexNow는 글 발행 즉시 네이버·Bing 검색엔진에 색인을 요청하는 프로토콜입니다. 별도 계정 없이 키만 만들면 됩니다.</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">1</span>랜덤 키 생성</div>
+  <p>아래 사이트에서 32자리 이상 랜덤 키를 생성합니다:</p>
+  <p>👉 <strong>https://www.uuidgenerator.net</strong> (UUID 생성기)</p>
+  <pre><span class="comment"># 예시 (하이픈 제거한 형태)</span>
+<span class="val">550e8400e29b41d4a716446655440000</span></pre>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">2</span>키 파일 배포</div>
+  <p>키 값으로 텍스트 파일을 만들어 사이트 루트에 배치해야 합니다.</p>
+  <p>N-Side Pro는 이를 자동으로 처리합니다 (<code>GET /{key}.txt</code> 라우트).</p>
+</div>
+
+<div class="step-box">
+  <div class="step-title"><span class="step-num">3</span>네이버 서치어드바이저 등록</div>
+  <p>👉 <strong>https://searchadvisor.naver.com</strong> → 사이트 등록 → 소유 확인</p>
+</div>
+
+<!-- ========== 섹션 9 ========== -->
+<h2 class="section">9️⃣ N-Side Pro 사용 방법</h2>
+
+<h3 class="subsection">AI 글 생성 (단일)</h3>
+<div class="step-box">
+  <ol style="padding-left:20px;">
+    <li style="padding:6px 0"><strong>설정</strong> 탭 → Gemini API 키 입력 → 저장</li>
+    <li style="padding:6px 0"><strong>AI 글 생성</strong> 탭 클릭</li>
+    <li style="padding:6px 0">키워드 입력 (예: "다이어트 방법")</li>
+    <li style="padding:6px 0">플랫폼, 글자 수, 문체 선택</li>
+    <li style="padding:6px 0"><strong>"AI 생성 시작"</strong> 버튼 클릭</li>
+    <li style="padding:6px 0">실시간으로 글이 생성되는 것을 확인</li>
+    <li style="padding:6px 0">AEO 점수 확인 → 80점 이상 목표</li>
+    <li style="padding:6px 0">복사 또는 마크다운 다운로드</li>
+  </ol>
+</div>
+
+<h3 class="subsection">배치(대량) 생성</h3>
+<div class="step-box">
+  <ol style="padding-left:20px;">
+    <li style="padding:6px 0"><strong>배치 생성</strong> 탭 클릭</li>
+    <li style="padding:6px 0">키워드 목록을 한 줄에 하나씩 입력 (최대 100개)</li>
+    <li style="padding:6px 0"><strong>"배치 생성 시작"</strong> 클릭</li>
+    <li style="padding:6px 0">Cloudflare Queues가 자동으로 순서 처리</li>
+    <li style="padding:6px 0"><strong>히스토리</strong> 탭에서 완료된 글 확인</li>
+  </ol>
+</div>
+
+<h3 class="subsection">AEO 점수 이해</h3>
+<table>
+  <tr><th>등급</th><th>점수</th><th>의미</th><th>권장 조치</th></tr>
+  <tr><td>S</td><td>90~100</td><td>AI 브리핑 인용 최적화</td><td>바로 발행 OK</td></tr>
+  <tr><td>A</td><td>75~89</td><td>상위 SEO 최적화</td><td>바로 발행 OK</td></tr>
+  <tr><td>B</td><td>60~74</td><td>기본 최적화 완료</td><td>발행 가능, 개선 권장</td></tr>
+  <tr><td>C</td><td>45~59</td><td>개선 필요</td><td>제안사항 반영 후 발행</td></tr>
+  <tr><td>D</td><td>0~44</td><td>대폭 개선 필요</td><td>재생성 권장</td></tr>
+</table>
+
+<!-- ========== 섹션 10 ========== -->
+<h2 class="section">🔟 비용 관리 & 무료 한도</h2>
+
+<table>
+  <tr><th>서비스</th><th>무료 한도</th><th>초과 시 비용</th></tr>
+  <tr><td>Gemini 2.5 Flash (무료 티어)</td><td>분당 15회, 하루 1,500회</td><td>~$0.075 / 100만 입력 토큰</td></tr>
+  <tr><td>Cloudflare Workers</td><td>하루 10만 요청</td><td>$5/월 (1,000만 요청)</td></tr>
+  <tr><td>Cloudflare D1</td><td>5GB, 하루 500만 쿼리</td><td>$0.001 / GB</td></tr>
+  <tr><td>네이버 검색 API</td><td>하루 25,000회</td><td>별도 문의</td></tr>
+  <tr><td>네이버 검색광고 API</td><td>제한 없음</td><td>무료</td></tr>
+</table>
+
+<div class="success">✅ <strong>절약 팁:</strong> Gemini 무료 티어 하루 1,500회 = 글 약 30~50개 생성 가능. 배치 생성 시 자동으로 분당 15개 제한을 지킵니다.</div>
+
+<!-- ========== FAQ ========== -->
+<h2 class="section">❓ 자주 묻는 질문</h2>
+
+<div class="step-box">
+  <div class="step-title">Q. API 키 없이도 사용 가능한가요?</div>
+  <p>대시보드, 키워드 목록, 히스토리 보기는 API 키 없이 가능합니다. 하지만 AI 글 생성은 Gemini API 키가 필수입니다.</p>
+</div>
+
+<div class="step-box">
+  <div class="step-title">Q. 생성된 글이 저장되지 않아요.</div>
+  <p>Cloudflare D1 데이터베이스 설정을 확인하세요. <code>wrangler.jsonc</code>에 올바른 <code>database_id</code>가 입력되어 있어야 합니다.</p>
+</div>
+
+<div class="step-box">
+  <div class="step-title">Q. 네이버 검색광고 API 403 오류가 납니다.</div>
+  <p>HMAC 서명 문제입니다. Customer ID가 숫자만 입력되어 있는지 확인하세요. API Key와 Secret Key도 다시 복사해서 붙여넣어 보세요.</p>
+</div>
+
+<div class="step-box">
+  <div class="step-title">Q. 무료로 운영 가능한가요?</div>
+  <p>Gemini 무료 티어 기준으로 하루 30~50개, 한 달 약 900~1,500개 글까지 무료로 생성할 수 있습니다. Cloudflare는 무료 플랜으로 충분합니다.</p>
+</div>
+
+<div class="step-box">
+  <div class="step-title">Q. IndexNow가 작동하지 않아요.</div>
+  <p>IndexNow 키가 설정에 입력되어 있는지 확인하세요. 또한 사이트 URL이 올바르게 설정되어 있어야 합니다.</p>
+</div>
+
+<!-- ========== 문제 해결 ========== -->
+<h2 class="section">🔧 문제 해결 가이드</h2>
+
+<h3 class="subsection">일반적인 오류 해결</h3>
+
+<div class="api-card">
+  <div class="api-card-header">
+    <span class="api-icon">🔴</span>
+    <div><div class="api-title">"Gemini API 키가 필요합니다" 오류</div></div>
+  </div>
+  <p>→ 설정 탭에서 Gemini API 키를 입력했는지 확인하세요.</p>
+  <p>→ AI Studio에서 발급한 키가 <code>AIza</code>로 시작하는지 확인하세요.</p>
+</div>
+
+<div class="api-card">
+  <div class="api-card-header">
+    <span class="api-icon">🔴</span>
+    <div><div class="api-title">"429 Too Many Requests" 오류</div></div>
+  </div>
+  <p>→ Gemini 무료 티어 분당 15회 한도를 초과했습니다.</p>
+  <p>→ 1분 기다린 후 다시 시도하거나, 배치 생성을 사용하세요 (자동 속도 조절).</p>
+</div>
+
+<div class="api-card">
+  <div class="api-card-header">
+    <span class="api-icon">🔴</span>
+    <div><div class="api-title">배포 후 페이지가 표시되지 않음</div></div>
+  </div>
+  <p>→ <code>npm run build</code>가 성공했는지 확인하세요.</p>
+  <p>→ <code>wrangler deploy</code>를 다시 실행해보세요.</p>
+  <p>→ Cloudflare 대시보드에서 Workers 배포 상태를 확인하세요.</p>
+</div>
+
+<h3 class="subsection">로컬 개발 서버 실행</h3>
+<pre><span class="comment"># 방법 1: wrangler dev (권장)</span>
+wrangler dev --local
+
+<span class="comment"># 방법 2: PM2 (백그라운드 실행)</span>
+pm2 start ecosystem.config.cjs
+pm2 logs n-side-pro --nostream</pre>
+
+<div class="info">💡 <strong>로컬 접속 주소:</strong> http://localhost:3000</div>
+
+</div><!-- /container -->
+
+<footer>
+  <div class="footer-logo">⚡ N-Side Pro</div>
+  <p>한국형 블로그 SEO 자동화 플랫폼 | 2025-2026 버전</p>
+  <p style="margin-top:6px">Cloudflare Workers + Hono + React 19 + Google Gemini 2.5</p>
+  <p style="margin-top:12px; color:#64748b">이 가이드는 정기적으로 업데이트됩니다. GitHub 저장소를 확인하세요.</p>
+</footer>
+
+</body>
+</html>

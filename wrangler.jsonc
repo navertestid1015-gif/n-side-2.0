@@ -1,0 +1,54 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "n-side-pro",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Static Assets (Workers with Static Assets 방식 - 2025 최신)
+  "assets": {
+    "directory": "./frontend/dist",
+    "binding": "ASSETS"
+  },
+
+  // D1 Database
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "n-side-db",
+      "database_id": "YOUR_D1_DATABASE_ID_HERE"
+    }
+  ],
+
+  // KV Namespace (캐시 & 세션)
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "YOUR_KV_NAMESPACE_ID_HERE",
+      "preview_id": "YOUR_KV_PREVIEW_ID_HERE"
+    }
+  ],
+
+  // Queues (배치 생성용)
+  "queues": {
+    "producers": [
+      {
+        "queue": "article-generation-queue",
+        "binding": "ARTICLE_QUEUE"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "article-generation-queue",
+        "max_batch_size": 5,
+        "max_batch_timeout": 30
+      }
+    ]
+  },
+
+  // 환경 변수 (비밀 값은 wrangler secret으로 관리)
+  "vars": {
+    "ENVIRONMENT": "production",
+    "APP_URL": "https://n-side-pro.workers.dev"
+  }
+}
